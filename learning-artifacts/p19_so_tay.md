@@ -14,3 +14,6 @@ Phí là 20 nghìn đồng cho mỗi đơn. Đơn trên 1 triệu đồng đư�
 
 ## Thanh toán
 Nhận tiền mặt, thẻ và chuyển khoản. Trả góp 0% trong 6 tháng cho đơn từ 5 triệu đồng.
+
+## Giờ mở cửa
+Cửa hàng mở cửa từ 8 giờ đến 21 giờ mỗi ngày.

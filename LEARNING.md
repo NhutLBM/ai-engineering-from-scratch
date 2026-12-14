@@ -35,8 +35,8 @@ Career change into AI engineering. Build goal: a RAG product (retrieval-augmente
 | 16 | Multi-Agent & Swarms | Skip | -- |
 | 17 | Infrastructure & Production | Skip | -- |
 | 18 | Ethics, Safety & Alignment | Done | -- |
-| 19 | Capstone Projects | Do | 4.5 |
-| | **Total remaining (Review + Do)** | | **4.5** |
+| 19 | Capstone Projects | Done | -- |
+| | **Total remaining (Review + Do)** | | **0** |
 
 ## Route
 Short RAG-focused route, chosen 2026-12-13 to replace the full 1154 h plan.
@@ -80,9 +80,9 @@ For the tutor: in a `Do` phase, teach only the lessons listed here, in this orde
 - [x] 19-capstone-projects/64-chunking-strategies-advanced (90 min)
 - [x] 19-capstone-projects/65-hybrid-retrieval-bm25-dense (90 min)
 - [x] 19-capstone-projects/66-reranker-cross-encoder (90 min)
-- [ ] 19-capstone-projects/67-query-rewriting-hyde (90 min)
-- [ ] 19-capstone-projects/68-rag-eval-precision-recall (90 min)
-- [ ] 19-capstone-projects/69-end-to-end-rag-system (90 min)
+- [x] 19-capstone-projects/67-query-rewriting-hyde (90 min)
+- [x] 19-capstone-projects/68-rag-eval-precision-recall (90 min)
+- [x] 19-capstone-projects/69-end-to-end-rag-system (90 min)
 
 Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03-deep-learning-core/03-backpropagation (how models learn), 11-llm-engineering/08-fine-tuning-lora, 19-capstone-projects/08-production-rag-chatbot (30 h project).
 
@@ -127,6 +127,9 @@ Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03
 | 2026-12-14 | 19-capstone-projects/64-chunking-strategies-advanced | 0/1 | Only 1 post question in this lesson. Started the shared RAG project: p19_so_tay.md is the document for lessons 64 to 69. Warm-up and the chunking table not attempted ("do it for me"): I solved both (recall@1: fixed 60%, sentence 20%, header 100%). Then said alone to try recursive on call transcripts, and that 5 questions are too few to trust 100%. Quiz miss: said semantic chunks lose their offsets. |
 | 2026-12-14 | 19-capstone-projects/65-hybrid-retrieval-bm25-dense | 1/1 | Only 1 post question. Warm-up (semantic chunking and a new model) and the filler-word exercise not attempted ("do it for me"): I solved both. Filler words made hybrid only as good as dense (4/5); removing them gave 5/5. Then ran title weight 3 alone and read it right (BM25 3/5 to 4/5, now picks Hoàn tiền). Knew that repeating title words avoids a separate score merge at query time. |
 | 2026-12-14 | 19-capstone-projects/66-reranker-cross-encoder | 1/1 | Only 1 post question. torch is not installed here, so the practice script uses prepared scores. Warm-up and both exercises not attempted ("do it for me" twice): I solved N (1/5, 3/5, 4/5, 4/5 for N = 1, 3, 5, 8) and the threshold (0.3 gives 5/5, 0.95 gives 2/5). Quiz right: a low top score means the documents hold no answer. Little practice of their own in this lesson. |
+| 2026-12-14 | 19-capstone-projects/67-query-rewriting-hyde | 0/1 | Only 1 post question. Warm-up partly right (N = 1: said the needed passage is not found, not that there is nothing to compare). Ran p19_67_viet_lai.py in all 4 modes and filled in the table right, 9 of 9. Left blank why a wrong HyDE answer still finds the right passage; I explained it. Matched only 1 of 4 situations to a method (multi-query), then answered "parallel" and "serial" when asked to choose a method. Worked out 4 s serial and 3 s parallel alone, but in the quiz chose the slowest retrieval as the latency floor instead of one LLM call. |
+| 2026-12-14 | 19-capstone-projects/68-rag-eval-precision-recall | 1/1 | Only 1 post question. Warm-up 1/1: two topics = decomposition. Ran p19_68_cham_rag.py and diagnosed all 4 broken systems right (A misses passages, B ranks them low, C invents, D off topic), but never said which number showed it. Left blank why A gets faithfulness 1.00 with a wrong answer; I explained it. Alone: recall of B drops to 0.00 at K = 1, and low MRR with high recall means fix the reranker first. nDCG only explained, no practice. |
+| 2026-12-14 | 19-capstone-projects/69-end-to-end-rag-system | 1/1 | Last lesson of the route. Only 1 post question. Warm-up 1/1 with the reason: high faithfulness with low recall is not to be trusted, cleared from review. Ran the full pipeline p19_69_rag_hoan_chinh.py on the shop handbook: 6/6, 3/6 without rewriting, 6/6 without the reranker, and the TV repair question wrong with threshold 0. Added opening hours to the handbook and the bot went from "Tôi không biết" to the right answer. Left blank why the test set must be run again after a document change; I explained it. |
 
 ## Review queue
 - 01-math-foundations/14-norms-and-distances: KL stays infinite when distributions do not overlap, Wasserstein still grows with the gap. Low priority for RAG.
@@ -144,3 +147,5 @@ Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03
 - 11-llm-engineering/12-guardrails: keep secrets out of the system prompt (encryption at rest does not help, the model reads the decrypted text); false block = a real customer is refused, miss = an attack gets through. The secrets half was right in the 11/13 warm-up.
 - 19-capstone-projects/64-chunking-strategies-advanced: semantic chunking uses an embedding model to choose the cut points, so a new model moves the cuts and the whole index must be rebuilt; header and fixed cuts stay the same
 - 19-capstone-projects/66-reranker-cross-encoder: the exercises were solved for the learner. Re-run p19_66_rerank.py and say why N = 1 gives the reranker nothing to do, and what a threshold that is too high breaks.
+- 19-capstone-projects/67-query-rewriting-hyde: choosing the method (two topics = decomposition; one topic, many wordings = multi-query; different style from the documents = HyDE; exact code or name = keep the original). Latency: the rewrite must finish before the search starts, so the floor is one LLM call. Decomposition right in the lesson 68 warm-up; still to check: HyDE, keep the original, latency. Ask with new situations, and say "cách viết lại", not only "cách".
+- 19-capstone-projects/69-end-to-end-rag-system: why the test set is run again after every document or code change (new passages can break old questions)
