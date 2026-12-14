@@ -27,7 +27,7 @@ Career change into AI engineering. Build goal: a RAG product (retrieval-augmente
 | 8 | Generative AI | Skip | -- |
 | 9 | Reinforcement Learning | Skip | -- |
 | 10 | LLMs from Scratch | Skip | -- |
-| 11 | LLM Engineering | Do | 13.5 |
+| 11 | LLM Engineering | Done | -- |
 | 12 | Multimodal AI | Skip | -- |
 | 13 | Tools & Protocols | Skip | -- |
 | 14 | Agent Engineering | Skip | -- |
@@ -36,7 +36,7 @@ Career change into AI engineering. Build goal: a RAG product (retrieval-augmente
 | 17 | Infrastructure & Production | Skip | -- |
 | 18 | Ethics, Safety & Alignment | Do | 1.25 |
 | 19 | Capstone Projects | Do | 9 |
-| | **Total remaining (Review + Do)** | | **23.75** |
+| | **Total remaining (Review + Do)** | | **10.25** |
 
 ## Route
 Short RAG-focused route, chosen 2026-12-13 to replace the full 1154 h plan.
@@ -65,17 +65,17 @@ For the tutor: in a `Do` phase, teach only the lessons listed here, in this orde
 - [x] 07-transformers-deep-dive/03-multi-head-attention (75 min)
 - [x] 07-transformers-deep-dive/05-full-transformer (75 min)
 - [x] 11-llm-engineering/01-prompt-engineering (90 min)
-- [ ] 11-llm-engineering/02-few-shot-cot (45 min)
-- [ ] 11-llm-engineering/03-structured-outputs (90 min)
-- [ ] 11-llm-engineering/04-embeddings (75 min)
-- [ ] 11-llm-engineering/05-context-engineering (90 min)
-- [ ] 11-llm-engineering/06-rag (90 min)
-- [ ] 11-llm-engineering/07-advanced-rag (90 min)
-- [ ] 11-llm-engineering/09-function-calling (75 min)
-- [ ] 11-llm-engineering/10-evaluation (45 min)
-- [ ] 11-llm-engineering/11-caching-cost (45 min)
-- [ ] 11-llm-engineering/12-guardrails (45 min)
-- [ ] 11-llm-engineering/13-production-app (120 min)
+- [x] 11-llm-engineering/02-few-shot-cot (45 min)
+- [x] 11-llm-engineering/03-structured-outputs (90 min)
+- [x] 11-llm-engineering/04-embeddings (75 min)
+- [x] 11-llm-engineering/05-context-engineering (90 min)
+- [x] 11-llm-engineering/06-rag (90 min)
+- [x] 11-llm-engineering/07-advanced-rag (90 min)
+- [x] 11-llm-engineering/09-function-calling (75 min)
+- [x] 11-llm-engineering/10-evaluation (45 min)
+- [x] 11-llm-engineering/11-caching-cost (45 min)
+- [x] 11-llm-engineering/12-guardrails (45 min)
+- [x] 11-llm-engineering/13-production-app (120 min)
 - [ ] 18-ethics-safety-alignment/15-indirect-prompt-injection (75 min)
 - [ ] 19-capstone-projects/64-chunking-strategies-advanced (90 min)
 - [ ] 19-capstone-projects/65-hybrid-retrieval-bm25-dense (90 min)
@@ -112,6 +112,17 @@ Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03
 | 2026-12-14 | 07-transformers-deep-dive/03-multi-head-attention | 0/3 | No quiz.json in this lesson: the 3 questions were written by the tutor. Warm-up (O(n^2)) and the 1 head vs 2 heads exercise not attempted: I solved both. Ran the KV cache script alone (21.5 GB to 2.7 GB, 8 times). Quiz misses: said heads split the sentence, called W_o the causal mask, said GQA deletes old tokens. Lesson number 12 logged on this date, so tiredness may explain part of it. |
 | 2026-12-14 | 07-transformers-deep-dive/05-full-transformer | 1/3 | No quiz.json in this lesson: the 3 questions were written by the tutor. Warm-up 1/2: W_o now right, but still said each head reads part of the sentence. In the exercises: read the residual script right (0% vs 74%, "because x is added") and matched encoder to embedding, decoder to answering, alone. Quiz misses: said residual lets words exchange information, and that removing residuals lets words see the future. Got cross-attention right. Answers look rushed late in a long day. |
 | 2026-12-14 | 11-llm-engineering/01-prompt-engineering | 2/3 | Warm-up 1/1: model without positions lacks order information. Spotted that the prompt was missing constraints, then wrote the rule "say you do not know and invite the customer to call the shop" once given a fill-in frame. Ran the prompt script and read 3/5 vs 4/5 right, but did not say which case prompt 2 broke (too strict a rule refused "bought 5 days ago"). Quiz miss: would judge a prompt by latency and tokens on one sample. |
+| 2026-12-14 | 11-llm-engineering/02-few-shot-cot | 1/3 | Warm-up (proving a prompt is better) and the few-shot example exercise not attempted: I solved both. Ran the voting script alone (70% to 91%, 5 times the cost) and picked the right question to spend 5 calls on. Matched few-shot to label format, but swapped ReAct and prompt chaining. Quiz misses: said Tree-of-Thought stores prompts in a tree, and that CoT uses more compute per token. Got example selection right. |
+| 2026-12-14 | 11-llm-engineering/03-structured-outputs | 3/3 | Warm-up 1/1: fixed steps = prompt chaining, cleared from review. Ran the JSON checking script and explained alone why text before the JSON breaks parsing. Exercises: did not spot that answer 4 passes the schema with a false value (15 days instead of 5), then missed the same idea again (said schema mode still allows a wrong type, not a wrong number). Expected the model to ask for a missing order id; explained null as the way out. |
+| 2026-12-14 | 11-llm-engineering/04-embeddings | 3/3 | Warm-up 0/1: still says a wrong but valid number fails the schema. Ran the search script in both modes; saw that a 0.9 score cutoff lets the warranty passage in too. Explained alone why a cross-encoder is too slow for 5 million passages, and picked a local model for patient records. |
+| 2026-12-14 | 11-llm-engineering/05-context-engineering | 3/3 | Warm-up 0/1: said the cross-encoder runs before the bi-encoder. Ran the context budget script in all three modes and filled in the table right (summary keeps both the passages and the order number). Left blank what happens when no passage fits; I explained it. Placed the weakest passage in the middle and dropped irrelevant ones, with the right reasons. |
+| 2026-12-14 | 11-llm-engineering/06-rag | 3/3 | Warm-up (bi-encoder vs cross-encoder order) left blank: I answered it, so it stays in review. Ran a small RAG pipeline, added an instalment paragraph to the documents (top score 0.00 to 0.70) and said no retraining is needed. Saw alone that a 0.73 chunk can lack the answer, and told a retrieval error from a generation error on both cases. |
+| 2026-12-14 | 11-llm-engineering/07-advanced-rag | 2/3 | Warm-up and the hybrid search table not attempted ("do it for me"): I solved both. Then matched all 4 situations alone (hybrid, query rewriting, parent-child, reranking). Knew that the reranker rescores filtered passages, so bi-encoder vs cross-encoder is cleared from review. Quiz miss: said parent-child removes the need for embeddings, after matching it right. |
+| 2026-12-14 | 11-llm-engineering/09-function-calling | 2/3 | Warm-up (parent-child) and the script questions not attempted ("do it for me"): I solved them, so parent-child and schema vs truth stay in review. Then told RAG questions from function call questions alone, 3 of 3. Knew that the model only requests and the code runs the function. Quiz miss: said each function can only be called once, so no loop limit is needed. |
+| 2026-12-14 | 11-llm-engineering/10-evaluation | 3/3 | Warm-up 1/1: function calls need a round limit, cleared from review. Ran the sample size script (fooled 4 of 10 times with 20 questions, 0 of 10 with 500). Said two bots that both score 90% on 20 questions are "not equally good" without a reason; explained that 20 questions are too few to conclude anything. Explained alone why 99% on easy questions is not enough, and picked an LLM judge for 500 politeness checks a day. |
+| 2026-12-14 | 11-llm-engineering/11-caching-cost | 3/3 | Warm-up: said not to ship on 20 questions yet, without a reason. Ran the semantic cache script at 3 thresholds and filled in the table right (0.8 is cheapest but gives 2 wrong answers). Left blank which threshold to choose; I answered 0.9. Matched batch API, prefix cache, semantic cache and model routing alone, 4 of 4. |
+| 2026-12-14 | 11-llm-engineering/12-guardrails | 2/3 | Warm-up 1/1: a private question must not go in the shared cache. Ran the guardrails script in 3 settings and filled in the table right. Named the wrong customer as the false block (the disguised attack instead of the real customer who wrote "bỏ qua"). Said alone to take the discount code out of the system prompt, and not to ship a filter that blocks 20% of real customers. Quiz miss: chose encrypting the system prompt as the best defense, after giving the right fix in the exercise. |
+| 2026-12-14 | 11-llm-engineering/13-production-app | 3/3 | Last lesson of Phase 11. Warm-up right (no secrets in an encrypted prompt) but the reason was only "risk". Ran the incident script in all 4 settings and read it right: cache hit for the second customer, 3 tries then the fallback model. Said alone not to answer refund questions when retrieval is down. Missed rate limiting in the exercise (chose gradual prompt rollout), then got it right in the quiz. P99 explained: looked for "answers slower than the average". |
 
 ## Review queue
 - 01-math-foundations/14-norms-and-distances: KL stays infinite when distributions do not overlap, Wasserstein still grows with the gap. Low priority for RAG.
@@ -122,3 +133,8 @@ Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03
 - 07-transformers-deep-dive/03-multi-head-attention: every head reads the whole sentence (the vector dimensions are split, not the words); missed twice, explained as "reads all 6 words, then focuses on one". GQA = several Q heads share one K, V pair. W_o cleared.
 - 07-transformers-deep-dive/05-full-transformer: what each part does. Attention = words exchange information (the only part that does); residual = keeps the original information; causal mask = hides later words; position = word order. Try a matching exercise on a fresh day.
 - 11-llm-engineering/01-prompt-engineering: how to prove a prompt change is better (run both prompts on the same varied test set and compare scores; latency and tokens only measure speed and cost; a fix can break another case)
+- 11-llm-engineering/02-few-shot-cot: why CoT works (written steps become input for the next step, like scratch paper); Tree-of-Thought = try several directions, score them, keep the best. ReAct vs prompt chaining cleared in the lesson 03 warm-up.
+- 11-llm-engineering/03-structured-outputs: a schema checks shape, not truth (schema mode blocks "năm" for a number, but lets 1024 through when the customer wrote 1042); missed twice in the exercises and again in the lesson 04 warm-up. Use the cue "schema có đọc tin nhắn của khách không?"
+- 11-llm-engineering/07-advanced-rag: parent-child = search with the small chunk (still by embedding), give the model the large chunk around it. Also re-run p11_07_hybrid.py and say which search wins for an exact code and which for a synonym.
+- 11-llm-engineering/09-function-calling: loop limit cleared in the lesson 10 warm-up. Still to check: the code checks who owns the order, using the login and not what the model says.
+- 11-llm-engineering/12-guardrails: keep secrets out of the system prompt (encryption at rest does not help, the model reads the decrypted text); false block = a real customer is refused, miss = an attack gets through. Needed for 18/15 indirect prompt injection.
