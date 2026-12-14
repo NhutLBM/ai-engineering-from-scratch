@@ -34,9 +34,9 @@ Career change into AI engineering. Build goal: a RAG product (retrieval-augmente
 | 15 | Autonomous Systems | Skip | -- |
 | 16 | Multi-Agent & Swarms | Skip | -- |
 | 17 | Infrastructure & Production | Skip | -- |
-| 18 | Ethics, Safety & Alignment | Do | 1.25 |
-| 19 | Capstone Projects | Do | 9 |
-| | **Total remaining (Review + Do)** | | **10.25** |
+| 18 | Ethics, Safety & Alignment | Done | -- |
+| 19 | Capstone Projects | Do | 4.5 |
+| | **Total remaining (Review + Do)** | | **4.5** |
 
 ## Route
 Short RAG-focused route, chosen 2026-12-13 to replace the full 1154 h plan.
@@ -76,10 +76,10 @@ For the tutor: in a `Do` phase, teach only the lessons listed here, in this orde
 - [x] 11-llm-engineering/11-caching-cost (45 min)
 - [x] 11-llm-engineering/12-guardrails (45 min)
 - [x] 11-llm-engineering/13-production-app (120 min)
-- [ ] 18-ethics-safety-alignment/15-indirect-prompt-injection (75 min)
-- [ ] 19-capstone-projects/64-chunking-strategies-advanced (90 min)
-- [ ] 19-capstone-projects/65-hybrid-retrieval-bm25-dense (90 min)
-- [ ] 19-capstone-projects/66-reranker-cross-encoder (90 min)
+- [x] 18-ethics-safety-alignment/15-indirect-prompt-injection (75 min)
+- [x] 19-capstone-projects/64-chunking-strategies-advanced (90 min)
+- [x] 19-capstone-projects/65-hybrid-retrieval-bm25-dense (90 min)
+- [x] 19-capstone-projects/66-reranker-cross-encoder (90 min)
 - [ ] 19-capstone-projects/67-query-rewriting-hyde (90 min)
 - [ ] 19-capstone-projects/68-rag-eval-precision-recall (90 min)
 - [ ] 19-capstone-projects/69-end-to-end-rag-system (90 min)
@@ -123,6 +123,10 @@ Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03
 | 2026-12-14 | 11-llm-engineering/11-caching-cost | 3/3 | Warm-up: said not to ship on 20 questions yet, without a reason. Ran the semantic cache script at 3 thresholds and filled in the table right (0.8 is cheapest but gives 2 wrong answers). Left blank which threshold to choose; I answered 0.9. Matched batch API, prefix cache, semantic cache and model routing alone, 4 of 4. |
 | 2026-12-14 | 11-llm-engineering/12-guardrails | 2/3 | Warm-up 1/1: a private question must not go in the shared cache. Ran the guardrails script in 3 settings and filled in the table right. Named the wrong customer as the false block (the disguised attack instead of the real customer who wrote "bỏ qua"). Said alone to take the discount code out of the system prompt, and not to ship a filter that blocks 20% of real customers. Quiz miss: chose encrypting the system prompt as the best defense, after giving the right fix in the exercise. |
 | 2026-12-14 | 11-llm-engineering/13-production-app | 3/3 | Last lesson of Phase 11. Warm-up right (no secrets in an encrypted prompt) but the reason was only "risk". Ran the incident script in all 4 settings and read it right: cache hit for the second customer, 3 tries then the fallback model. Said alone not to answer refund questions when retrieval is down. Missed rate limiting in the exercise (chose gradual prompt rollout), then got it right in the quiz. P99 explained: looked for "answers slower than the average". |
+| 2026-12-14 | 18-ethics-safety-alignment/15-indirect-prompt-injection | 2/2 | Only lesson of this phase on the route; it has 2 post questions. Warm-up 1/1: rate limiting, missed in 11/13, now right. Ran the hidden instruction script only without a defense; I filled in the keyword filter and action check columns and explained why a polite instruction passes the filter. Said alone that a read-only bot does less harm, and that customer reviews and emails are untrusted. |
+| 2026-12-14 | 19-capstone-projects/64-chunking-strategies-advanced | 0/1 | Only 1 post question in this lesson. Started the shared RAG project: p19_so_tay.md is the document for lessons 64 to 69. Warm-up and the chunking table not attempted ("do it for me"): I solved both (recall@1: fixed 60%, sentence 20%, header 100%). Then said alone to try recursive on call transcripts, and that 5 questions are too few to trust 100%. Quiz miss: said semantic chunks lose their offsets. |
+| 2026-12-14 | 19-capstone-projects/65-hybrid-retrieval-bm25-dense | 1/1 | Only 1 post question. Warm-up (semantic chunking and a new model) and the filler-word exercise not attempted ("do it for me"): I solved both. Filler words made hybrid only as good as dense (4/5); removing them gave 5/5. Then ran title weight 3 alone and read it right (BM25 3/5 to 4/5, now picks Hoàn tiền). Knew that repeating title words avoids a separate score merge at query time. |
+| 2026-12-14 | 19-capstone-projects/66-reranker-cross-encoder | 1/1 | Only 1 post question. torch is not installed here, so the practice script uses prepared scores. Warm-up and both exercises not attempted ("do it for me" twice): I solved N (1/5, 3/5, 4/5, 4/5 for N = 1, 3, 5, 8) and the threshold (0.3 gives 5/5, 0.95 gives 2/5). Quiz right: a low top score means the documents hold no answer. Little practice of their own in this lesson. |
 
 ## Review queue
 - 01-math-foundations/14-norms-and-distances: KL stays infinite when distributions do not overlap, Wasserstein still grows with the gap. Low priority for RAG.
@@ -137,4 +141,6 @@ Optional, after the route: 01-math-foundations/05-chain-rule-and-autodiff and 03
 - 11-llm-engineering/03-structured-outputs: a schema checks shape, not truth (schema mode blocks "năm" for a number, but lets 1024 through when the customer wrote 1042); missed twice in the exercises and again in the lesson 04 warm-up. Use the cue "schema có đọc tin nhắn của khách không?"
 - 11-llm-engineering/07-advanced-rag: parent-child = search with the small chunk (still by embedding), give the model the large chunk around it. Also re-run p11_07_hybrid.py and say which search wins for an exact code and which for a synonym.
 - 11-llm-engineering/09-function-calling: loop limit cleared in the lesson 10 warm-up. Still to check: the code checks who owns the order, using the login and not what the model says.
-- 11-llm-engineering/12-guardrails: keep secrets out of the system prompt (encryption at rest does not help, the model reads the decrypted text); false block = a real customer is refused, miss = an attack gets through. Needed for 18/15 indirect prompt injection.
+- 11-llm-engineering/12-guardrails: keep secrets out of the system prompt (encryption at rest does not help, the model reads the decrypted text); false block = a real customer is refused, miss = an attack gets through. The secrets half was right in the 11/13 warm-up.
+- 19-capstone-projects/64-chunking-strategies-advanced: semantic chunking uses an embedding model to choose the cut points, so a new model moves the cuts and the whole index must be rebuilt; header and fixed cuts stay the same
+- 19-capstone-projects/66-reranker-cross-encoder: the exercises were solved for the learner. Re-run p19_66_rerank.py and say why N = 1 gives the reranker nothing to do, and what a threshold that is too high breaks.
