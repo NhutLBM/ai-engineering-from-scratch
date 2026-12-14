@@ -306,7 +306,9 @@
     var label = program.shortName || program.name || 'this certification';
     var links = [];
     if (program.learnerGuidePath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Learn ' + label + ' with an AI tutor on GitHub, opens in a new tab') + '">Learn with an AI tutor on GitHub ↗</a>');
+      var action = program.status === 'planned' ? 'Read the onboarding guide' : 'Learn with an AI tutor on GitHub';
+      var accessLabel = program.status === 'planned' ? 'Read the ' + label + ' onboarding guide, opens in a new tab' : 'Learn ' + label + ' with an AI tutor on GitHub, opens in a new tab';
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr(accessLabel) + '">' + action + ' ↗</a>');
     }
     if (program.tutorSkillPath) {
       links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('Read the ' + label + ' tutor skill on GitHub, opens in a new tab') + '">Read the tutor skill ↗</a>');
@@ -349,6 +351,9 @@
     var available = programs().filter(function (program) {
       return tracks().some(function (track) { return track.programId === program.id; });
     });
+    var visiblePrograms = programs().filter(function (program) {
+      return program.status === 'planned' || available.indexOf(program) !== -1;
+    });
     if (!available.length) {
       mount.innerHTML = '<div class="cert-container cert-section"><div class="cert-empty">Certification tracks are being assembled. Run <code>node site/build.js</code> after adding the program manifests.</div></div>';
       if (summary) summary.textContent = 'The local certification catalog has not been generated yet.';
@@ -364,24 +369,44 @@
         metaChip(countLabel(Object.keys(certs.lessonsByPath || {}).length, 'certification lesson', 'certification lessons')) +
         metaChip(verified ? 'Verified ' + formatDate(verified) : 'Versioned source material');
     }
+    var index = document.getElementById('certTrackIndex');
+    if (index) {
+      var routes = tracks().filter(function (track) {
+        return track.lessons && track.lessons.length;
+      });
+      index.hidden = !routes.length;
+      index.innerHTML = '<h2>Open a study path</h2>' + routes.map(function (track) {
+        var name = track.shortName || track.credential || track.title || track.id;
+        return '<a href="certification?id=' + encodeURIComponent(track.id) + '">' +
+          '<span>' + esc(name) + '</span><small>' + countLabel(track.lessons.length, 'lesson', 'lessons') + ' →</small></a>';
+      }).join('');
+    }
     var notice = document.getElementById('certProgramNotice');
-    var disclaimed = available.filter(function (program) { return program.disclaimer; });
+    var disclaimed = visiblePrograms.filter(function (program) { return program.disclaimer; });
     if (notice && disclaimed.length) {
       notice.innerHTML = '<strong>Independent preparation</strong>' + disclaimed.map(disclaimerParagraphsHtml).join('');
     }
 
     var cardIndex = 0;
-    mount.innerHTML = available.map(function (program) {
+    mount.innerHTML = visiblePrograms.map(function (program) {
       var headingId = 'certProgram-' + program.id;
       var access = accessNoticeHtml(program, true);
       var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
         return renderTrackCard(track, cardIndex++);
       }).join('');
+      var foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+      var foundations = Array.isArray(foundationPaths)
+        ? foundationPaths.map(findKnownLesson).filter(function (lesson) {
+          return lesson && lesson.programId === program.id;
+        }).map(function (lesson) {
+          return '<li><a href="lesson?path=' + encodeURIComponent(lesson.path) + '">' + esc(lesson.name) + '</a></li>';
+        }).join('') : '';
       return '<section class="cert-container cert-section cert-program-section" aria-labelledby="' + attr(headingId) + '">' +
         '<div class="cert-section-heading"><div><div class="cert-eyebrow">' + esc(program.provider || 'Certification program') + '</div><h2 id="' + attr(headingId) + '">' + esc(program.name || program.id) + '</h2></div><p>' + esc(program.summary || '') + '</p></div>' +
         (access ? '<aside class="cert-access-notice" aria-label="' + attr((program.shortName || program.name || 'Certification') + ' official exam access') + '">' + access + '</aside>' : '') +
         programLinksHtml(program) +
-        '<div class="cert-track-grid">' + cards + '</div>' +
+        (foundations ? '<h3>Shared foundations</h3><ol>' + foundations + '</ol>' : '') +
+        (cards ? '<div class="cert-track-grid">' + cards + '</div>' : '') +
       '</section>';
     }).join('');
   }
